@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 154" fill="none">
+ <defs>
+  <linearGradient id="trail" x1="10" y1="100" x2="279" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#a58fff" stop-opacity="0"/><stop offset=".3" stop-color="#a085ff"/><stop offset="1" stop-color="#6a44ff"/></linearGradient>
+  <linearGradient id="barrel" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#c1aaff"/><stop offset=".24" stop-color="#a183ff"/><stop offset=".27" stop-color="#9370fd"/><stop offset=".7" stop-color="#7548ed"/><stop offset=".72" stop-color="#6034d4"/><stop offset="1" stop-color="#4e28b6"/></linearGradient>
+  <linearGradient id="wood" x1=".2" y1="0" x2=".2" y2="1"><stop stop-color="#ffdfa9"/><stop offset=".5" stop-color="#ffe6c6"/><stop offset="1" stop-color="#ecab87"/></linearGradient>
+  <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc8de"/><stop offset=".4" stop-color="#ff99bf"/><stop offset="1" stop-color="#e7699e"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bab3e0"/><stop offset=".28" stop-color="#fff"/><stop offset=".57" stop-color="#ebe9ff"/><stop offset="1" stop-color="#9c91c2"/></linearGradient>
+  <filter id="s" x="-25%" width="155%" y="-80%" height="290%"><feDropShadow dx="-3" dy="6" stdDeviation="4" flood-opacity=".19" flood-color="#6844ac"/></filter>
+ </defs>
+ <path d="M4 125C42 112 71 109 102 109C148 109 194 96 192 70C191 48 153 62 140 86C131 102 138 119 166 119C192 119 227 91 263 106" stroke="url(#trail)" stroke-width="3.7" stroke-linecap="round"/>
+ <g transform="translate(263 106) rotate(-38)" filter="url(#s)">
+  <path d="M1 -2L34 -13V13L1 2Q-2 0 1 -2Z" fill="url(#wood)"/>
+  <path d="M1 2Q-2 0 1 -2L11 -5Q13 0 11 5Z" fill="#392673"/>
+  <path d="M32 -13H108V13H32C25 10 26 6 31 5C23 2 25 -4 31 -6C26 -8 27 -11 32 -13Z" fill="url(#barrel)"/>
+  <path d="M35 -9H99" stroke="#e2d7ff" stroke-width="1.8" stroke-linecap="round" opacity=".68"/>
+  <path d="M120 -13H129Q137 -13 137 -5V5Q137 13 129 13H120Z" fill="url(#cap)"/>
+  <rect x="106" y="-13.5" width="16" height="27" rx="2" fill="url(#metal)"/>
+  <path d="M110 -13V13M118 -13V13" stroke="#645f89" opacity=".35"/>
+ </g>
+ <path d="M231 30Q233 41 243 43Q233 45 231 56Q229 45 219 43Q229 41 231 30Z" fill="#9475ff"/>
+ <path d="M342 92Q344 100 351 101Q344 102 342 111Q341 102 333 101Q341 100 342 92Z" fill="#b09afd"/>
+ <path d="M104 66Q105 72 110 73Q105 74 104 80Q103 74 98 73Q103 72 104 66Z" fill="#c7b9ff"/>
+ <circle cx="279" cy="28" r="2.6" fill="#c7b6ff"/>
+ <circle cx="201" cy="128" r="2.8" fill="#bca5ff"/>
+</svg>
