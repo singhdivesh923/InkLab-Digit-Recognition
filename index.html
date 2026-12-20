@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7fd">
+  <title>InkLab · Handwritten Digit Recognizer</title>
+  <meta name="description" content="Sketch a digit and explore a real neural network's prediction, confidence scores and 8 by 8 input.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/DMSans_700Bold.ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(localStorage.getItem('inklab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <script defer src="model.js"></script>
+  <script defer src="samples.js"></script>
+  <script defer src="recognizer.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap top">
+      <a href="#playground" class="brand" aria-label="InkLab home"><img src="assets/mark.svg" alt="" width="39" height="39">InkLab</a>
+      <nav aria-label="Main navigation">
+        <a href="#playground" aria-current="page"><i data-i="grid"></i>Playground</a>
+        <a href="#history"><i data-i="history"></i>History</a>
+        <a href="#model"><i data-i="network"></i>Model insights</a>
+      </nav>
+      <div class="utils">
+        <button id="help" class="link"><i data-i="book"></i>How it works</button>
+        <span class="divider"></span>
+        <button id="theme" class="icon" title="Switch to dark mode" aria-label="Switch to dark mode"><i data-i="moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>This drawing tool needs JavaScript. Enable it in your browser and reload the page.</noscript>
+    <section id="playground" class="page">
+      <div class="intro">
+        <div><h1>Digit recognizer<svg aria-hidden="true" class="rays" viewBox="0 0 39 38"><path d="M6 15 10 3m5 18 14-13m-8 22 15-2" stroke="currentColor" stroke-linecap="round" stroke-width="4.3" fill="none"/></svg></h1>
+        <p>Draw a digit from 0 to 9 and see the neural network’s prediction in real time.</p></div>
+        <img class="art" src="assets/pencil.svg" alt="">
+      </div>
+      <div class="workspace">
+        <section class="card pad-card" aria-labelledby="pad-title">
+          <div class="section-title">
+            <h2 id="pad-title"><i data-i="draw"></i>Drawing pad</h2>
+            <div class="toolbar" role="group" aria-label="Drawing tools">
+              <button id="pen" class="icon" aria-pressed="true" aria-label="Pen" title="Pen (P)"><i data-i="pen"></i></button>
+              <button id="erase" class="icon" aria-pressed="false" aria-label="Eraser" title="Eraser (E)"><i data-i="erase"></i></button>
+              <span class="divider"></span>
+              <button id="undo" class="icon" aria-label="Undo" title="Undo (Ctrl+Z)"><i data-i="undo"></i></button>
+              <button id="redo" class="icon" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><i data-i="redo"></i></button>
+              <span class="divider"></span>
+              <button id="clear" class="link" title="Clear drawing (C)"><i data-i="trash"></i><span>Clear</span></button>
+            </div>
+          </div>
+          <div class="drawing">
+            <canvas id="pad" width="1080" height="660" aria-label="Draw one digit with your mouse, touch screen or pen. You can also choose an example below."></canvas>
+            <div class="guide" hidden><i data-i="draw"></i><span>Draw a digit here</span></div>
+          </div>
+          <div class="sample-bar">
+            <span>Try an example</span>
+            <div id="samples" role="group" aria-label="Example digits"></div>
+            <button id="shuffle" class="icon" title="Show other examples" aria-label="Show other examples"><i data-i="shuffle"></i></button>
+          </div>
+        </section>
+        <section class="card results" aria-labelledby="result-title">
+          <div class="section-title">
+            <h2 id="result-title"><i data-i="scan"></i>Prediction</h2>
+            <span class="status" id="status">Live</span>
+          </div>
+          <div id="result-box">
+            <div class="digit-tile"><strong id="digit">–</strong></div>
+            <div class="score"><strong id="confidence">–</strong><button id="score-info" class="link">Confidence<i data-i="info"></i></button></div>
+            <button id="input-view" title="Inspect the neural network input">
+              <span class="pixels" id="pixels" aria-hidden="true"></span><span>Model input</span>
+            </button>
+          </div>
+          <span id="announcement" class="sr-only" aria-live="polite"></span>
+          <div class="rank">
+            <div class="sub-head"><h3>Top matches</h3><button class="link purple" id="all">View all<i data-i="down"></i></button></div>
+            <div id="top3"></div>
+          </div>
+        </section>
+      </div>
+      <div class="summary card">
+        <div><span class="boxed"><i data-i="network"></i></span><div><small>Model</small><b>Neural network</b></div></div>
+        <div><span class="boxed"><i data-i="db"></i></span><div><small>Dataset</small><b id="count"></b></div></div>
+        <div><span class="boxed"><i data-i="target"></i></span><div><small>Test accuracy</small><b id="accuracy"></b></div></div>
+        <a href="#model" class="link purple"><i data-i="chart"></i>Model details</a>
+      </div>
+    </section>
+    <section id="history" class="page" hidden>
+      <div class="intro"><div><h1>History</h1><p>Your last 24 predictions on this device. Select one to reopen it on the drawing pad.</p></div></div>
+      <section class="card">
+        <div class="section-title"><h2><i data-i="history"></i>Recent predictions</h2><button id="wipe" class="link"><i data-i="trash"></i>Clear history</button></div>
+        <div id="history-list"></div>
+      </section>
+    </section>
+    <section id="model" class="page" hidden>
+      <div class="intro"><div><h1>Model insights</h1><p>Explore the network and its results on 360 handwritten digits held back for testing.</p></div></div>
+      <div class="analytics">
+        <section class="card">
+          <h2><i data-i="network"></i>Neural network</h2>
+          <div class="network"><svg id="diagram" viewBox="0 0 390 155" role="img" aria-label="64 input pixels, 96 and 48 hidden units, 10 output scores"></svg>
+            <div class="layers"><div><b>64</b>Input</div><div><b>96</b>ReLU</div><div><b>48</b>ReLU</div><div><b>10</b>Softmax</div></div></div>
+          <p>A multilayer perceptron trained in Python with scikit-learn. Each hidden layer combines the previous layer’s values and sets negative results to zero. The output ranks digits from 0 to 9.</p>
+          <h3>Training data</h3>
+          <p id="dataset"></p>
+          <p class="credit">E. Alpaydin &amp; C. Kaynak (1998). <a href="https://doi.org/10.24432/C50P49" target="_blank" rel="noopener">Optical Recognition of Handwritten Digits</a>, UCI. The scikit-learn subset was converted to CSV under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+        </section>
+        <section class="card">
+          <h2><i data-i="target"></i>Test results</h2>
+          <div class="metrics" id="metrics"></div>
+          <h3>Confusion matrix</h3>
+          <p class="explain">Rows show the true digit. Columns show the prediction.</p>
+          <div id="matrix"></div>
+          <p id="matrix-summary"></p>
+        </section>
+      </div>
+      <section class="card downloads">
+        <h2><i data-i="book"></i>Project files</h2>
+        <div class="files">
+          <a href="InkLab-Project-Report.pdf" download>Project report <span>PDF</span></a>
+          <a href="app.py" download>Python source <span>PY</span></a>
+          <a href="digits.csv" download>Dataset <span>CSV</span></a>
+          <a href="requirements.txt" download>Requirements <span>TXT</span></a>
+        </div>
+        <p>Keep the web interface and its assets alongside the Python files when running the drawing pad locally.</p>
+      </section>
+    </section>
+    <footer><i data-i="shield"></i><span>Predictions run locally in your browser.</span></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="section-title"><h2 id="detail-title"></h2><button id="close" class="icon" aria-label="Close"><i data-i="close"></i></button></div>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>
